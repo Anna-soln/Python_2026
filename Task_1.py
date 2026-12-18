@@ -22,7 +22,7 @@ def read_fasta(file):
         """Отдельно прописываем вручyую.
          Учитываем последний заголовок и конец файла"""            
         if name is not None:
-            order.append(name,"".join(chunks)) 
+            order.append((name,"".join(chunks))) 
     return order
 
 positive_charge=set("KRH") #множество для белков с положительным зарядом
@@ -52,12 +52,14 @@ def count_protein(seq):
 #Вызываем все необходимые нам данные из двух функций и создаём таблицу
 order = read_fasta("hemoglobins.fa")
 # Шапка таблицы
-print(f"{'имя последовательности':<25}{'Доля с (+)':<8}{'Доля с (-)':<8}{'Суммарный заряд':<10}")
+print(f"{'|имя последовательности |':<22}{'Доля с (+) |':<8}{'Доля с (-) |':<8}{'Суммарный заряд |':<10}")
 
 res={} #сразу в цикле сделаем словарь.Где значение- name; ключ-charge
 for name, seq in order:
     charge, fp, fn = count_protein(seq)
-    print(f"{name:<25}{fp:>10.2f}{fn:>10.2f}{charge:>16}")
+    print(f"|{name:<23}|{fp:<11.2f}|{fn:>11.2f}|{charge:>16}|")
     res[name]=charge
-best_name=max(res, key=res.get )
-print("Наибольший суммарный заряд: {best_name} ({res[best_name]})")
+
+best_name=max(res, key=res.get)
+
+print(f"\nНаибольший суммарный заряд: {best_name} ({res[best_name]})")
